@@ -1,0 +1,50 @@
+before app composer install
+php artisan key:generate
+
+
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+
+in models the keys are strings and values are strings
+the keys are not variable names
+
+php artisan tinker
+User::create([
+    'name' => 'admin',
+    'email' => 'admin123@gmail.com',
+    'password' => '123',
+    'role' => 'admin',
+]);
+
+User::create([
+    'name' => 'user',
+    'email' => 'test123@gmail.com',
+    'password' => '123',
+    'role' => 'user',
+]);
+
+User::create([
+    'name' => 'admin',
+    'email' => 'admin456@gmail.com',
+    'password' => '456',
+    'role' => 'admin',
+]);
+
+
+
+
+User::create([
+    'name' => 'manager',
+    'email' => 'manager123@gmail.com',
+    'password' => '123',
+    'role' => 'manager',
+]);
+$f->delete
+$f=User::find(6);
+
+User::delete
+User::find(7)?->delete();
+
+
+
+in.

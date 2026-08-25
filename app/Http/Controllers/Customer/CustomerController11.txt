@@ -1,0 +1,31 @@
+<?php
+namespace App\Http\Controllers\Customer;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\log;
+use App\Models\WPIC\Products;
+use Illuminate\Http\Request;
+
+
+class CustomerController extends Controller
+{
+    public function index()
+    {
+        return view('backend.user.customer');
+    }
+
+    public function getProducts()
+    {
+        $PR = Products::with([
+            'category',
+            'inventory.warehouse',
+        ])->latest()->get();
+
+        Log::info($PR->toArray());
+        return response()->json([
+            'status' => true,
+            'data' => $PR,
+
+        ]);
+    }
+
+}
